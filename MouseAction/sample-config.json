@@ -1,0 +1,102 @@
+{
+  "GlobalHotkey": {
+    "Key": "V",
+    "Modifiers": "Control, Shift"
+  },
+  "DefaultMenuId": "quick-actions",
+  "Menus": [
+    {
+      "Id": "quick-actions",
+      "Name": "Quick Actions",
+      "IsEnabled": true,
+      "Items": [
+        {
+          "Id": "open-notepad",
+          "Title": "Open Notepad",
+          "IconPath": "",
+          "ColorHex": "#4CAF50",
+          "IsEnabled": true,
+          "ActionType": "LaunchApplication",
+          "PrimaryValue": "notepad.exe",
+          "SecondaryValue": "",
+          "WorkingDirectory": "",
+          "ScenarioId": ""
+        },
+        {
+          "Id": "insert-text",
+          "Title": "Insert Greeting",
+          "IconPath": "",
+          "ColorHex": "#1E88E5",
+          "IsEnabled": true,
+          "ActionType": "InsertText",
+          "PrimaryValue": "Hello from MouseAction!",
+          "SecondaryValue": "",
+          "WorkingDirectory": "",
+          "ScenarioId": ""
+        },
+        {
+          "Id": "run-scenario",
+          "Title": "Quick Note",
+          "IconPath": "",
+          "ColorHex": "#FB8C00",
+          "IsEnabled": true,
+          "ActionType": "RunScenario",
+          "PrimaryValue": "",
+          "SecondaryValue": "",
+          "WorkingDirectory": "",
+          "ScenarioId": "quick-note-scenario"
+        }
+      ]
+    }
+  ],
+  "Scenarios": [
+    {
+      "Id": "quick-note-scenario",
+      "Name": "Quick Note Scenario",
+      "Description": "Open Notepad, wait, type text, then trigger Save.",
+      "IsEnabled": true,
+      "Steps": [
+        {
+          "IsEnabled": true,
+          "StepType": "LaunchProcess",
+          "PrimaryValue": "notepad.exe",
+          "SecondaryValue": "",
+          "DelayMilliseconds": 250,
+          "MouseX": -1,
+          "MouseY": -1,
+          "WorkingDirectory": ""
+        },
+        {
+          "IsEnabled": true,
+          "StepType": "Delay",
+          "PrimaryValue": "",
+          "SecondaryValue": "",
+          "DelayMilliseconds": 500,
+          "MouseX": -1,
+          "MouseY": -1,
+          "WorkingDirectory": ""
+        },
+        {
+          "IsEnabled": true,
+          "StepType": "InsertText",
+          "PrimaryValue": "Quick note created by MouseAction.",
+          "SecondaryValue": "",
+          "DelayMilliseconds": 250,
+          "MouseX": -1,
+          "MouseY": -1,
+          "WorkingDirectory": ""
+        },
+        {
+          "IsEnabled": true,
+          "StepType": "SendKeys",
+          "PrimaryValue": "^s",
+          "SecondaryValue": "",
+          "DelayMilliseconds": 250,
+          "MouseX": -1,
+          "MouseY": -1,
+          "WorkingDirectory": ""
+        }
+      ]
+    }
+  ]
+}
